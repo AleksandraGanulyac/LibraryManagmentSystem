@@ -20,14 +20,15 @@ public class ReaderRepository {
     }
 
     //найти читателя по ID
-    public void findReader(int ID){
+    public Reader findReader(int ID){
         for(Reader reader : readers){
             if(reader.getID() == ID){
                 reader.displayReader();
-                return;
+                return reader;
             }
         }
         System.out.println("Пользователь не найден");
+        return null;
     }
 
     //вывод всех пользователей

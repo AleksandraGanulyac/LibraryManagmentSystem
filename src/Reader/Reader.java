@@ -32,4 +32,11 @@ public class Reader {
     public void displayReader(){
         System.out.println("ID: " + ID + " Имя: " +  getName() + " Книги: " + readerBooks);
     }
+
+    public boolean setReaderBooks(Book book){
+        if(readerBooks.add(book)){
+            return true;
+        }
+        return false;
+    }
 }

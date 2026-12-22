@@ -40,4 +40,8 @@ public class Book {
     public void displayBook(){
         System.out.println("ID: " + getID() + " Автор: " + getAuthor() + " Год написания: " + getYear() + " Наличие: " + isAvailability());
     }
+
+    public void setAvailability(boolean availability) {
+        this.availability = availability;
+    }
 }

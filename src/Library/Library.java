@@ -178,5 +178,45 @@ public class Library {
          readerRepository.readerBook(ID);
      }
 
+     //Выдача и возврат
+     //Выдача
+    public void issuingBook(){
+        int bookID = 1;
+        boolean idValid = false;
+        System.out.println("Введите ID книги: ");
+        while (!idValid) {
+            try {
+                bookID = scanner.nextInt();
+                idValid = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Введите цифру");
+                scanner.nextLine();
+            }
+        }
+        if(!bookRepository.getBook(bookID).isAvailability()){
+            System.out.println("Книги нет в наличии");
+            return;
+        }
 
+        int userID = 1;
+        boolean userValid = false;
+        System.out.println("Введите ID пользователя: ");
+        while (!userValid) {
+            try {
+                userID = scanner.nextInt();
+                userValid = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Введите цифру");
+                scanner.nextLine();
+            }
+        }
+
+        if(readerRepository.findReader(userID).setReaderBooks(bookRepository.getBook(bookID))){
+            bookRepository.getBook(bookID).setAvailability(true);
+        }
+        else{
+            System.out.println("Добавление не удалось");
+        }
+
+    }
 }
