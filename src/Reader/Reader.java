@@ -11,10 +11,11 @@ public class Reader {
     private int ID;
     List<Book> readerBooks = new ArrayList<>();
 
-    Reader(String name){
+    Reader(String name, ReaderRepository readerRepository){
         this.name = name;
+        this.readerRepository = readerRepository;
         ID = readerRepository.getNextId();
-        readerBooks = null;
+
     }
 
     public int getID() {

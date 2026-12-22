@@ -15,20 +15,26 @@ public class BookRepository {
 
     //Добавление новой книги
     public void addBook(String title, String author, int year){
-        books.add(new Book(title, author, year));
+        books.add(new Book(title, author, year, this));
         nextId++;
     }
 
     //удаление книги
     public void removeBook(int ID){
         Iterator<Book> iterator = books.iterator();
+        boolean find = false;
         while(iterator.hasNext()){
             Book book = iterator.next();
 
             if(ID == book.getID()){
                 iterator.remove();
+                find = true;
                 break;
             }
+        }
+
+        if(!find){
+            System.out.println("Книга не найдена");
         }
     }
 
@@ -44,7 +50,7 @@ public class BookRepository {
 
     public Book getBook(String title){
         for(Book book : books){
-            if(book.getTitle() == title){
+            if(book.getTitle().equalsIgnoreCase(title)){
                 return book;
             }
         }
@@ -62,7 +68,6 @@ public class BookRepository {
             if(book.isAvailability()){
                 book.displayBook();
             }
-            continue;
         }
     }
 }

@@ -33,10 +33,10 @@ public class Library {
 
         boolean validAuthor = false;
         System.out.println("Введите автора книги: ");
-        while (!validTitle) {
+        while (!validAuthor) {
             try {
                 author = scanner.nextLine();
-                validTitle = true;
+                validAuthor = true;
 
             } catch (InputMismatchException e) {
                 System.out.println("Введите строку");
@@ -48,7 +48,7 @@ public class Library {
         while (!validYear) {
             try {
                 year = scanner.nextInt();
-                validTitle = true;
+                validYear = true;
 
             } catch (InputMismatchException e) {
                 System.out.println("Введите цифру");
@@ -80,7 +80,7 @@ public class Library {
     }
 
     //найти книгу по ID
-    public void findBook(){
+    public Book findBook(){
         int ID = 1;
         boolean idValid = false;
         System.out.println("Введите ID книги: ");
@@ -97,11 +97,11 @@ public class Library {
             }
         }
 
-        bookRepository.getBook(ID);
+        return bookRepository.getBook(ID);
     }
 
     //Найти книгу по названию
-    public void findTitleBook(){
+    public Book findTitleBook(){
         String title = null;
         boolean idValid = false;
         System.out.println("Введите название книги: ");
@@ -115,7 +115,7 @@ public class Library {
             }
         }
 
-        bookRepository.getBook(title);
+        return bookRepository.getBook(title);
     }
 
     //Вывод всех книг
@@ -234,10 +234,12 @@ public class Library {
         }
 
         if(readerRepository.findReader(userID).setReaderBooks(bookRepository.getBook(bookID))){
-            bookRepository.getBook(bookID).setAvailability(true);
+            bookRepository.getBook(bookID).setAvailability(false);
+            return;
         }
         else{
             System.out.println("Добавление не удалось");
+            return;
         }
     }
 
@@ -284,5 +286,50 @@ public class Library {
                 return;
             }
         }
+        return;
     }
-}
+
+
+    public void bookManagment(){
+        System.out.println("1. Добавить книгу");
+        System.out.println("2. Удалить книгу");
+        System.out.println("3. Найти книгу");
+        System.out.println("4. Показать все книги");
+        System.out.println("5. Показать доступные книги");
+        System.out.println("0. Назад");
+        System.out.println("Выберите действие: ");
+        int choice = 0;
+        boolean valid = false;
+        while (!valid) {
+            try {
+                choice = scanner.nextInt();
+                valid = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Введите цифру");
+                scanner.nextLine();
+            }
+        }
+        switch (choice){
+            case 1:
+                addBook();
+                break;
+            case 2:
+                removeBook();
+                break;
+            case 3:
+                findBook();
+                break;
+            case 4:
+                displayBook();
+                break;
+            case 5:
+                displayIsAvailability();
+                break;
+            case 0:
+                break;
+        }
+        }
+
+
+    }
+

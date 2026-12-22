@@ -9,12 +9,14 @@ public class Book {
     private boolean availability;
 
 
-    Book(String title, String author, int year){
+    Book(String title, String author, int year, BookRepository bookRepository){
         this.title = title;
         this.author = author;
         this.year = year;
+        this.bookRepository = bookRepository;
         availability = true;
         ID = bookRepository.getNextId();
+
     }
 
     public int getID() {

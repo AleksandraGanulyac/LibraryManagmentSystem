@@ -16,7 +16,7 @@ public class ReaderRepository {
 
     //Добавить пользователя
     public void addReader(String name){
-        readers.add(new Reader(name));
+        readers.add(new Reader(name, this));
     }
 
     //найти читателя по ID
@@ -46,6 +46,6 @@ public class ReaderRepository {
                 return;
             }
         }
-        System.out.println("Пользователь не найден");
+        System.out.println("Пользователь не брал книг");
     }
 }
