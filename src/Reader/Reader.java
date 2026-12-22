@@ -14,5 +14,22 @@ public class Reader {
     Reader(String name){
         this.name = name;
         ID = readerRepository.getNextId();
+        readerBooks = null;
+    }
+
+    public int getID() {
+        return ID;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public List<Book> getReaderBooks() {
+        return readerBooks;
+    }
+
+    public void displayReader(){
+        System.out.println("ID: " + ID + " Имя: " +  getName() + " Книги: " + readerBooks);
     }
 }

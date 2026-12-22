@@ -1,5 +1,6 @@
 package Library;
-import Book.*;
+import Book.BookRepository;
+import Reader.ReaderRepository;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -7,6 +8,7 @@ import java.util.Scanner;
 public class Library {
     Scanner scanner = new Scanner(System.in);
     BookRepository bookRepository = new BookRepository();
+    ReaderRepository readerRepository = new ReaderRepository();
     //Основные операции библиотеки
 
     public void addBook() {
@@ -116,4 +118,65 @@ public class Library {
     public void displayIsAvailability(){
         bookRepository.displayIsAvailability();
     }
+
+    //Пользователь
+    //Зарегистрировать пользователя
+     public void addReader(){
+         String name = null;
+         boolean valid = false;
+         System.out.println("Введите имя пользователя: ");
+         while (!valid) {
+             try {
+                 name = scanner.nextLine();
+                 valid = true;
+             } catch (InputMismatchException e) {
+                 System.out.println("Введите строку");
+                 scanner.nextLine();
+             }
+         }
+         readerRepository.addReader(name);
+     }
+
+     //Найти читателя по ID
+     public void findReader(){
+         int ID = 1;
+         boolean idValid = false;
+         System.out.println("Введите ID пользователя: ");
+         while (!idValid) {
+             try {
+                 ID = scanner.nextInt();
+                 idValid = true;
+             } catch (InputMismatchException e) {
+                 System.out.println("Введите цифру");
+                 scanner.nextLine();
+             }
+         }
+
+         readerRepository.findReader(ID);
+     }
+
+     //Посмотреть всех пользователей
+     public void displayReader(){
+        readerRepository.allReaders();
+     }
+
+     //Посмотреть какие книги у пользователя
+     public void getUserBook(){
+         int ID = 1;
+         boolean idValid = false;
+         System.out.println("Введите ID пользователя: ");
+         while (!idValid) {
+             try {
+                 ID = scanner.nextInt();
+                 idValid = true;
+             } catch (InputMismatchException e) {
+                 System.out.println("Введите цифру");
+                 scanner.nextLine();
+             }
+         }
+
+         readerRepository.readerBook(ID);
+     }
+
+
 }
