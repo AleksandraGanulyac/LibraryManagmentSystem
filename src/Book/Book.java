@@ -16,4 +16,28 @@ public class Book {
         availability = true;
         ID = bookRepository.getNextId();
     }
+
+    public int getID() {
+        return ID;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public int getYear() {
+        return year;
+    }
+
+    public boolean isAvailability() {
+        return availability;
+    }
+
+    public void displayBook(){
+        System.out.println("ID: " + getID() + " Автор: " + getAuthor() + " Год написания: " + getYear() + " Наличие: " + isAvailability());
+    }
 }

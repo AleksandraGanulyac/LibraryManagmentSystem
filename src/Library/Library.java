@@ -1,5 +1,119 @@
 package Library;
+import Book.*;
+
+import java.util.InputMismatchException;
+import java.util.Scanner;
 
 public class Library {
+    Scanner scanner = new Scanner(System.in);
+    BookRepository bookRepository = new BookRepository();
     //Основные операции библиотеки
+
+    public void addBook() {
+        String title = null;
+        String author = null;
+        int year = 0;
+
+        System.out.println("Введите название книги: ");
+        boolean validTitle = false;
+        while (!validTitle) {
+            try {
+                title = scanner.nextLine();
+                validTitle = true;
+
+            } catch (InputMismatchException e) {
+                System.out.println("Введите строку");
+            }
+        }
+
+        boolean validAuthor = false;
+        System.out.println("Введите автора книги: ");
+        while (!validTitle) {
+            try {
+                author = scanner.nextLine();
+                validTitle = true;
+
+            } catch (InputMismatchException e) {
+                System.out.println("Введите строку");
+            }
+        }
+
+        boolean validYear = false;
+        System.out.println("Введите год написания книги");
+        while (!validYear) {
+            try {
+                year = scanner.nextInt();
+                validTitle = true;
+
+            } catch (InputMismatchException e) {
+                System.out.println("Введите цифру");
+                scanner.nextLine();
+            }
+        }
+
+        bookRepository.addBook(title, author, year);
+    }
+
+    //Удалить книгу
+    public void removeBook() {
+        int ID = 1;
+        boolean idValid = false;
+        System.out.println("Введите ID книги: ");
+        while (!idValid) {
+            try {
+                ID = scanner.nextInt();
+                idValid = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Введите цифру");
+                scanner.nextLine();
+            }
+        }
+        bookRepository.removeBook(ID);
+    }
+
+    //найти книгу по ID
+    public void findBook(){
+        int ID = 1;
+        boolean idValid = false;
+        System.out.println("Введите ID книги: ");
+        while (!idValid) {
+            try {
+                ID = scanner.nextInt();
+                idValid = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Введите цифру");
+                scanner.nextLine();
+            }
+        }
+
+        bookRepository.getBook(ID);
+    }
+
+    //Найти книгу по названию
+    public void findTitleBook(){
+        String title = null;
+        boolean idValid = false;
+        System.out.println("Введите название книги: ");
+        while (!idValid) {
+            try {
+                title = scanner.nextLine();
+                idValid = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Введите строку");
+                scanner.nextLine();
+            }
+        }
+
+        bookRepository.getBook(title);
+    }
+
+    //Вывод всех книг
+    public void displayBook(){
+        bookRepository.displayBooks();
+    }
+
+    //Вывод доступных книг
+    public void displayIsAvailability(){
+        bookRepository.displayIsAvailability();
+    }
 }

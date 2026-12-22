@@ -1,6 +1,7 @@
 package Book;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class BookRepository {
@@ -12,8 +13,56 @@ public class BookRepository {
         return nextId;
     }
 
+    //Добавление новой книги
     public void addBook(String title, String author, int year){
         books.add(new Book(title, author, year));
         nextId++;
+    }
+
+    //удаление книги
+    public void removeBook(int ID){
+        Iterator<Book> iterator = books.iterator();
+        while(iterator.hasNext()){
+            Book book = iterator.next();
+
+            if(ID == book.getID()){
+                iterator.remove();
+                break;
+            }
+        }
+    }
+
+    //Поиск по ID
+    public Book getBook(int ID){
+        for(Book book : books){
+            if(book.getID() == ID){
+                return book;
+            }
+        }
+        return null;
+    }
+
+    public Book getBook(String title){
+        for(Book book : books){
+            if(book.getTitle() == title){
+                return book;
+            }
+        }
+        return null;
+    }
+
+    public void displayBooks(){
+        for(Book book : books){
+            book.displayBook();
+        }
+    }
+
+    public void displayIsAvailability(){
+        for(Book book : books){
+            if(book.isAvailability()){
+                book.displayBook();
+            }
+            continue;
+        }
     }
 }
