@@ -1,8 +1,11 @@
 package Library;
+import Book.Book;
 import Book.BookRepository;
+import Reader.Reader;
 import Reader.ReaderRepository;
 
 import java.util.InputMismatchException;
+import java.util.List;
 import java.util.Scanner;
 
 public class Library {
@@ -68,6 +71,9 @@ public class Library {
             } catch (InputMismatchException e) {
                 System.out.println("Введите цифру");
                 scanner.nextLine();
+            }catch (IndexOutOfBoundsException e){
+                System.out.println("Такого ID не существует");
+                scanner.nextLine();
             }
         }
         bookRepository.removeBook(ID);
@@ -84,6 +90,9 @@ public class Library {
                 idValid = true;
             } catch (InputMismatchException e) {
                 System.out.println("Введите цифру");
+                scanner.nextLine();
+            }catch (IndexOutOfBoundsException e){
+                System.out.println("Такого ID не существует");
                 scanner.nextLine();
             }
         }
@@ -149,6 +158,9 @@ public class Library {
              } catch (InputMismatchException e) {
                  System.out.println("Введите цифру");
                  scanner.nextLine();
+             }catch (IndexOutOfBoundsException e){
+                 System.out.println("Такого ID не существует");
+                 scanner.nextLine();
              }
          }
 
@@ -172,6 +184,9 @@ public class Library {
              } catch (InputMismatchException e) {
                  System.out.println("Введите цифру");
                  scanner.nextLine();
+             }catch (IndexOutOfBoundsException e){
+                 System.out.println("Такого ID не существует");
+                 scanner.nextLine();
              }
          }
 
@@ -191,8 +206,12 @@ public class Library {
             } catch (InputMismatchException e) {
                 System.out.println("Введите цифру");
                 scanner.nextLine();
+            }catch (IndexOutOfBoundsException e){
+                System.out.println("Такого ID не существует");
+                scanner.nextLine();
             }
         }
+        //Проверка наличия
         if(!bookRepository.getBook(bookID).isAvailability()){
             System.out.println("Книги нет в наличии");
             return;
@@ -208,6 +227,9 @@ public class Library {
             } catch (InputMismatchException e) {
                 System.out.println("Введите цифру");
                 scanner.nextLine();
+            }catch (IndexOutOfBoundsException e){
+                System.out.println("Такого ID не существует");
+                scanner.nextLine();
             }
         }
 
@@ -217,6 +239,50 @@ public class Library {
         else{
             System.out.println("Добавление не удалось");
         }
+    }
 
+    //Возврат книги
+    public void returnBook(){
+        int userID = 1;
+        boolean userValid = false;
+        System.out.println("Введите ID книги: ");
+        while (!userValid) {
+            try {
+                userID = scanner.nextInt();
+                userValid = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Введите цифру");
+                scanner.nextLine();
+            }catch (IndexOutOfBoundsException e){
+                System.out.println("Такого ID не существует");
+                scanner.nextLine();
+            }
+        }
+
+        int bookID = 1;
+        boolean idValid = false;
+        System.out.println("Введите ID книги: ");
+        while (!idValid) {
+            try {
+                bookID = scanner.nextInt();
+                idValid = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Введите цифру");
+                scanner.nextLine();
+            }catch (IndexOutOfBoundsException e){
+                System.out.println("Такого ID не существует");
+                scanner.nextLine();
+            }
+        }
+
+        List<Book> userBook = readerRepository.findReader(userID).getReaderBooks();
+
+        for(Book book : userBook){
+            if(bookID == book.getID()){
+                userBook.remove(book);
+                book.setAvailability(true);
+                return;
+            }
+        }
     }
 }
